@@ -1,25 +1,25 @@
 ---
 title: Pengantar
-description: Apa itu QRIS Hook dan untuk siapa.
+description: Apa itu DIAWW QRIS Bridge dan bagaimana cara kerjanya.
 ---
 
-QRIS Hook adalah aplikasi Android native (Kotlin) yang membaca notifikasi pembayaran QRIS dari aplikasi merchant, lalu mengirim event pembayaran ke **webhook milik Anda**.
+**DIAWW QRIS Bridge** adalah aplikasi Android native (Kotlin + Jetpack Compose) yang memantau notifikasi pembayaran QRIS, e-wallet, dan mobile banking secara lokal, lalu mengirimkannya sebagai event webhook real-time ke **backend server Anda sendiri**.
 
-## Fitur utama
+## Fitur Utama
 
-- Pemantauan notifikasi lewat `NotificationListenerService`.
-- Pengiriman webhook `POST` JSON, agnostik terhadap backend.
-- Header `X-Webhook-Secret` opsional.
-- Parser khusus per aplikasi merchant.
-- Antrean lokal Room dengan retry di latar belakang (WorkManager).
-- Debug mode untuk menangkap payload notifikasi mentah.
+- **Universal App Listener (Fitur Unggulan):** Pantau aplikasi apa saja yang terpasang di HP Anda tanpa batas, otomatis mengekstrak nominal rupiah dari teks notifikasi.
+- **Filter Promo & Iklan:** Secara cerdas mengabaikan notifikasi promo, voucher, diskon, cashback, atau transaksi yang gagal/kadaluarsa.
+- **Ekstraksi Nominal Cerdas:** Regex akurat untuk berbagai format mata uang (`Rp10.000`, `Rp 10.123`, `IDR 50,000`, hingga desimal `Rp15.000,00`).
+- **Pengiriman Webhook Real-time:** HTTP `POST` JSON agnostik terhadap backend (Node.js, Go, PHP, Python, Java, dll.) dengan header keamanan `X-Webhook-Secret`.
+- **Antrean Lokal & Retry Otomatis:** Didukung Room Database dan WorkManager dengan *exponential backoff* jika server backend sedang offline atau lambat merespons.
+- **100% Data Mandiri (Self-hosted & Private):** Tanpa server perantara, tanpa biaya langganan bulanan, dan data transaksi tidak dikirim ke pihak ketiga.
 
-## Cara kerja singkat
+## Cara Kerja Singkat
 
-1. Aktifkan akses notifikasi untuk QRIS Hook.
-2. Tambahkan URL webhook dan secret (opsional).
-3. Pilih aplikasi merchant yang dipantau beserta webhook tujuannya.
-4. Saat notifikasi pembayaran masuk, QRIS Hook mem-parse-nya menjadi event.
-5. Event masuk antrean lokal dan dikirim ke webhook di latar belakang.
+1. **Aktifkan Akses Notifikasi:** Izinkan DIAWW QRIS Bridge membaca notifikasi sistem Android.
+2. **Atur Endpoint Webhook:** Tentukan URL server Anda beserta secret token untuk autentikasi.
+3. **Pilih Aplikasi:** Aktifkan merchant bawaan atau gunakan *Universal App Listener* untuk memilih aplikasi terinstal di HP.
+4. **Ekstraksi Otomatis:** Saat notifikasi pembayaran masuk, aplikasi membedah teks dan mengekstrak nominal transaksi.
+5. **Kirim Webhook:** Data terkirim secara instan ke server Anda, lengkap dengan rincian nominal dan teks mentah notifikasi.
 
-Lanjut ke [Instalasi & setup](/docs/setup/).
+Lanjut ke [Instalasi & Setup](/docs/setup/).

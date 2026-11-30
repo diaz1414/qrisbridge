@@ -1,21 +1,28 @@
 ---
-title: Request merchant support
-description: Capture a debug payload to request a new merchant.
+title: Using the Universal App Listener
+description: How to monitor new banking or payment apps instantly without coding.
 ---
 
-Notification formats vary between apps and versions. To request support for a new merchant:
+In legacy implementations, supporting a new payment provider required manual regular expressions written by developers.
 
-1. Enable notification access for QRIS Hook.
-2. Open QRIS Hook and turn on `Debug Mode`.
-3. Select the merchant app to capture.
-4. Trigger a real or test QRIS notification from that app.
-5. Open `Debug Logs`, open the captured log, and tap `Request support`.
-6. Fill in the expected payment details and a contact (both optional).
-7. Review the `Debug payload` field. Long numbers and emails are already masked. Replace customer names with `[NAME]`.
-8. Tick the confirmation and tap `Send`.
+In **DIAWW QRIS Bridge**, the **Universal App Listener** lets you connect any mobile banking or payment application on your device immediately without waiting for software releases!
 
-The request is sent straight from the app with the merchant app name, package name, edited debug payload, QRIS Hook version, and Android version. **No GitHub account is needed.** After it is sent you will see a request number.
+## Setup Steps
 
-:::caution
-Automatic masking cannot recognize customer names. Review the payload before sending, and prefer a test notification when possible. Requests are only visible to the maintainer and are handled under the [Privacy policy](/en/docs/privacy/).
+1. Open **DIAWW QRIS Bridge**.
+2. Verify that Notification Access is enabled.
+3. Tap **Select Installed Apps (Universal Listener)** to browse your device's apps.
+4. Use the search bar to locate your banking, e-wallet, or POS app (e.g. BCA, Mandiri Livin, BNI, OVO, ShopeePay, Pawoon, etc.).
+5. Check the application and confirm.
+6. Trigger a test transaction. The universal parser will extract the IDR amount from the notification text and dispatch your webhook automatically!
+
+## Inspecting Notifications via Debug Mode
+
+If you wish to view raw notification strings captured by the engine:
+1. Enable **Debug Mode** in the app's settings.
+2. Select target apps to monitor under Debug settings.
+3. When a notification arrives, open the **Debug Logs** tab to review the exact title, text body, and metadata on your screen.
+
+:::tip[Privacy First]
+All notification parsing happens 100% locally on your smartphone. No sensitive financial notification data is ever transmitted to external developer servers.
 :::

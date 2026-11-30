@@ -1,46 +1,24 @@
 ---
-title: Privacy policy
-description: What data QRIS Hook processes and where it goes.
+title: Privacy Policy
+description: Privacy and data security policies in DIAWW QRIS Bridge.
 ---
 
-QRIS Hook has no accounts, analytics, or tracking. This page covers the only data that is ever sent to the maintainer: what you send with `Request support`.
+**DIAWW QRIS Bridge** is built with a strict *Privacy by Design* architecture. The application has no user accounts, collects zero analytics telemetry, and contains no tracking libraries.
 
-## Data that stays on your device
+## Your Data Stays on Your Device
 
-Notifications, event history, debug logs, the webhook URLs, and the secrets are stored on your device. Payment events are only sent to the webhook URLs that **you** configure. The maintainer never receives this data.
+- **Notifications & Transactions:** All payment notifications intercepted by the system are processed strictly inside your device's memory.
+- **Local Storage:** Queues and delivery logs are saved inside your device's private SQLite (Room) sandbox.
+- **Direct Webhook Dispatch:** Transactions travel directly from your phone's network connection to the webhook destination URL **you specify**. There are no middleman servers owned by DIAWW intercepting your traffic.
 
-The app also calls the GitHub API to check for new versions. That request carries no notification data.
+## App Version Check
 
-## Data sent with Request support
+The app queries the official GitHub API (`https://api.github.com/repos/diaz1414/qrisbridge/releases/latest`) solely to notify you when an application update is available. This request transmits no user, device, or notification data.
 
-When you send a merchant support request, the app sends:
+## Zero External Telemetry
 
-- the merchant app name and package name,
-- the debug payload **after it is masked and edited by you**,
-- the expected payment details and a contact, if you fill them in,
-- the QRIS Hook version and the Android version and device model.
+Thanks to the **Universal App Listener**, all text parsing and numerical extraction algorithms run entirely offline on your phone without ever sending debug payloads to external developer endpoints.
 
-Before sending, the app automatically masks long digit sequences (transaction IDs, account numbers, phone numbers) and email addresses. Customer names cannot be detected automatically, so replace them with `[NAME]` yourself before tapping `Send`. Prefer a test notification when possible.
+## Contact & Inquiries
 
-## Purpose and legal basis
-
-The data is only used to build or fix merchant parsers. It is processed on the basis of your consent, given through the confirmation checkbox before sending.
-
-## Processors
-
-- **Cloudflare Pages** receives the request. Your IP address is used for spam limiting (up to 5 requests per hour) and is discarded after at most 1 hour.
-- **GitHub** stores the request as an issue in a private repository that only the maintainer can open.
-
-The data is not sold or shared with anyone else.
-
-## Retention
-
-Requests are deleted no later than 30 days after a parser for that merchant is released or the request is closed.
-
-## Your rights
-
-You can ask for a copy, correction, or deletion of your request at any time. Contact the maintainer at [github.com/suriyadi15](https://github.com/suriyadi15) and include the request number shown after sending. The request will be deleted, no reason needed.
-
-## Changes
-
-This policy may be updated as the app changes. The latest version is always on this page.
+For questions regarding security or privacy, feel free to reach out via [diaww.my.id](https://diaww.my.id) or participate in discussions on [GitHub](https://github.com/diaz1414/qrisbridge).

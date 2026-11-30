@@ -1,36 +1,32 @@
 ---
-title: Pengiriman & retry
-description: Status event, alur pengiriman, dan perilaku retry.
+title: Pengiriman & Retry
+description: Siklus hidup event, alur pengiriman, dan mekanisme retry otomatis di DIAWW QRIS Bridge.
 ---
 
-Notifikasi yang cocok disimpan lebih dulu ke database Room, lalu QRIS Hook langsung mencoba mengirimnya dari coroutine latar belakang. `WebhookDeliveryWorker` adalah jalur retry/fallback.
+Notifikasi pembayaran yang masuk akan disimpan secara persisten terlebih dahulu ke database Room SQLite lokal, kemudian sistem akan mencoba mengirimkannya secara langsung via coroutine di latar belakang. `WebhookDeliveryWorker` bertindak sebagai sistem fallback dan retry otomatis.
 
-## Alur
+## Alur Pengiriman
 
-1. `NotificationProcessor` membaca pengaturan.
-2. Jika `QRIS Hook Active` mati, notifikasi diabaikan.
-3. Jika `Debug Mode` nyala, payload mentah disimpan dan webhook dilewati.
-4. Pada mode normal, notifikasi dicocokkan dengan parser merchant terpilih.
-5. Setiap event valid dimasukkan antrean dengan status `Pending`.
-6. Event ditandai `Sending` dan dikirim sebagai `POST` JSON.
-7. Respons 2xx → `Sent`. Gagal → `Failed` dan worker retry dijadwalkan.
+1. `NotificationProcessor` menerima notifikasi dari sistem Android dan memverifikasi pengaturan.
+2. Jika sakelar `DIAWW QRIS Bridge Active` dalam keadaan mati, notifikasi diabaikan.
+3. Notifikasi dicocokkan dengan **Universal App Listener** atau parser merchant terpilih.
+4. Setiap transaksi valid langsung disimpan ke antrean database lokal dengan status `Pending`.
+5. Status berganti menjadi `Sending` dan aplikasi melakukan HTTP `POST` JSON ke endpoint webhook tujuan.
+6. **Respons 2xx:** Status diperbarui menjadi `Sent`.
+7. **Respons Non-2xx / Network Error:** Status ditandai `Failed`, dan WorkManager akan menjadwalkan retry otomatis di latar belakang.
 
-## Status
+## Status Siklus Event
 
-| Status | Arti |
-| --- | --- |
-| `Pending` | Sudah masuk antrean, menunggu pengiriman. |
-| `Sending` | Sedang dicoba dikirim. |
-| `Sent` | Webhook membalas 2xx. |
-| `Failed` | Percobaan terakhir gagal; masih akan di-retry. |
+| Status | Makna |
+| :--- | :--- |
+| `Pending` | Event telah tersimpan di antrean Room, menunggu jadwal kirim. |
+| `Sending` | Aplikasi sedang melakukan transmisi HTTP POST ke server. |
+| `Sent` | Endpoint server berhasil menerima dan membalas status HTTP `2xx`. |
+| `Failed` | Terjadi kendala (misal server down atau sinyal putus); dijadwalkan untuk dicoba ulang. |
 
-## Retry
+## Mekanisme Retry Otomatis
 
-- Worker memproses event non-`Sent` dari yang terlama, maksimal 10 per batch.
-- Respons non-2xx, error jaringan, URL tidak valid, timeout, dan error network security dicatat sebagai kegagalan (`lastError`, `lastResponseCode`, `attempts`, dll).
-- WorkManager mengulang dengan exponential backoff mulai 30 detik.
-- Belum ada batas maksimum retry; event gagal tetap di antrean sampai terkirim atau data aplikasi dihapus.
-
-:::note
-Jika event baru bertahan di `Pending` lebih dari sesaat, pengiriman langsung tidak berjalan. Pastikan merchant punya webhook (sendiri atau default), lalu tekan **Retry pending** di aplikasi.
-:::
+- WorkManager memproses event dengan status belum `Sent` berurutan dari yang paling lama.
+- Menerapkan algoritma **Exponential Backoff** mulai dari jeda 30 detik.
+- Rincian error (seperti kode status HTTP, timeout, atau exception jaringan) tersimpan rapi di riwayat event untuk memudahkan audit.
+- Terdapat tombol **Coba Ulang** (*Retry Pending*) di layar utama aplikasi jika Anda ingin memicu pengiriman ulang secara manual.

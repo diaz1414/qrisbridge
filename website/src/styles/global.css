@@ -8,10 +8,69 @@
   --sl-color-accent-low: #1e1b4b;
   --sl-color-accent: #6366f1;
   --sl-color-accent-high: #c7d2fe;
+  --sl-color-bg: #070a13;
+  --sl-color-bg-nav: #090e1b;
+  --sl-color-bg-sidebar: #090e1b;
+  --sl-color-hairline: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.05);
 }
 
 :root[data-theme="light"] {
   --sl-color-accent-low: #e0e7ff;
   --sl-color-accent: #4f46e5;
   --sl-color-accent-high: #312e81;
+}
+
+/* Starlight Docs Enhancements */
+.sidebar-pane {
+  background-color: var(--sl-color-bg-sidebar) !important;
+  border-inline-end: 1px solid var(--sl-color-hairline) !important;
+}
+
+header.header {
+  backdrop-filter: blur(16px);
+  background-color: rgba(9, 14, 27, 0.85) !important;
+  border-bottom: 1px solid var(--sl-color-hairline) !important;
+}
+
+.main-pane {
+  background-color: var(--sl-color-bg);
+}
+
+.content-panel {
+  border-top-color: var(--sl-color-hairline) !important;
+}
+
+/* Custom modern callouts / asides */
+.starlight-aside {
+  border-radius: 12px !important;
+  border-inline-start-width: 4px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Tables styling */
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content th {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #c7d2fe;
+}
+
+.sl-markdown-content td,
+.sl-markdown-content th {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+/* Code block tweaks */
+.expressive-code {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }

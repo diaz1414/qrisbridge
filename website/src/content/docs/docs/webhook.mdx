@@ -1,73 +1,97 @@
 ---
-title: Webhook payload
-description: Skema JSON dan contoh receiver.
+title: Webhook Payload & Integrasi
+description: Skema JSON webhook DIAWW QRIS Bridge dan contoh implementasi server receiver.
 ---
 
-Setiap pembayaran dikirim sebagai `POST` dengan `Content-Type: application/json`.
+Setiap pembayaran yang terdeteksi akan dikirimkan secara instan menggunakan metode HTTP `POST` dengan header `Content-Type: application/json`.
 
-```json
+```json title="Contoh Payload Webhook"
 {
-  "event_id": "uuid",
+  "event_id": "b3f6784d-2a19-4b68-98e2-f3e498c52119",
   "type": "qris.payment.success",
-  "merchant_id": "demo_merchant",
-  "source_package": "com.example.merchant",
-  "source_app": "Demo Merchant",
-  "received_at": "2030-05-21T12:00:00+07:00",
-  "notification": {
-    "source_package": "com.example.merchant",
-    "source_app": "Demo Merchant",
-    "title": "string",
-    "text": "string",
-    "big_text": "string",
-    "received_at": "2030-05-21T12:00:00Z"
-  },
+  "merchant_id": "com.bca",
+  "source_package": "com.bca",
+  "source_app": "BCA mobile",
+  "received_at": "2026-11-30T12:00:00+07:00",
   "payment": {
-    "amount": 10000,
+    "amount": 50000,
     "currency": "IDR",
-    "sender_name": "John Doe",
-    "payment_source": "Demo"
+    "sender_name": "Ahmad Dani",
+    "payment_source": "BCA mobile"
+  },
+  "notification": {
+    "source_package": "com.bca",
+    "source_app": "BCA mobile",
+    "title": "Transaksi Berhasil",
+    "text": "Transfer QRIS Rp50.000 dari Ahmad Dani berhasil diterima",
+    "big_text": "Transfer QRIS Rp50.000 dari Ahmad Dani berhasil diterima",
+    "received_at": "2026-11-30T12:00:00+07:00"
   },
   "raw": {
-    "source_package": "com.example.merchant",
-    "source_app": "Demo Merchant",
-    "title": "string",
-    "text": "string",
-    "big_text": "string",
-    "received_at": "2026-05-21T12:00:00Z"
+    "title": "Transaksi Berhasil",
+    "text": "Transfer QRIS Rp50.000 dari Ahmad Dani berhasil diterima"
   }
 }
 ```
 
-Jika secret diisi, request menyertakan:
+Jika secret token dikonfigurasi pada aplikasi, request akan menyertakan header keamanan:
 
 ```http
-X-Webhook-Secret: your-secret
+X-Webhook-Secret: your-secret-token-here
 ```
 
-## Beberapa webhook
+## Routing Multi-Webhook
 
-Anda bisa menambah beberapa webhook dan mengarahkan tiap merchant ke salah satunya. Satu webhook boleh menerima beberapa merchant (misalnya BRI dan GoPay ke server yang sama), dan merchant tanpa pilihan memakai webhook **default**. Merchant yang tidak punya keduanya tidak dikirim, dan aplikasi memberi peringatan di layar Beranda. Tiap webhook punya secret opsional sendiri, dan detail event menampilkan URL yang terakhir dipakai.
+DIAWW QRIS Bridge mendukung konfigurasi beberapa webhook endpoint sekaligus:
+- Anda dapat mengarahkan aplikasi merchant tertentu (misal GoPay) ke endpoint A, dan aplikasi bank (misal BCA) ke endpoint B.
+- Tersedia endpoint **Default** sebagai fallback untuk semua aplikasi yang belum memiliki rute khusus.
+- Setiap webhook memiliki secret token tersendiri untuk keamanan terisolasi.
 
-## Event tes
+## Event Pengujian (Test Event)
 
-**Kirim tes** mengirim contoh event ke URL yang Anda ketik, tanpa menyimpannya. Bentuknya sama dengan pembayaran, tetapi `type` bernilai `qris.webhook.test` dan `merchant_id` bernilai `test`, jadi receiver yang memfilter `type` tidak akan mencatatnya sebagai pembayaran asli.
+Tombol **Kirim Tes** pada aplikasi akan mengirimkan contoh payload ke URL tujuan dengan format payload yang sama, namun dengan nilai `type: "qris.webhook.test"` dan `merchant_id: "test"`. Dengan begitu backend Anda dapat membedakan event pengujian tanpa mencatatnya sebagai transaksi keuangan riil.
 
-## Contoh receiver
+## Contoh Implementasi Backend Receiver
 
-Balas status **2xx** agar event ditandai `Sent`. Gunakan `event_id` untuk idempotensi karena event bisa terkirim ulang saat retry.
+Server backend Anda wajib merespons dengan status code HTTP **2xx** (misal `200 OK`) agar event ditandai sebagai sukses terkirim (`Sent`).
 
-```ts title="server.ts (Hono)"
+Gunakan `event_id` untuk memastikan **idempotensi** (mencegah pencatatan transaksi ganda jika terjadi retry jaringan):
+
+```ts title="server.ts (Node.js / Hono / Express)"
 import { Hono } from "hono";
 
 const app = new Hono();
 
-app.post("/qris", async (c) => {
-  if (c.req.header("X-Webhook-Secret") !== process.env.WEBHOOK_SECRET) {
-    return c.json({ error: "unauthorized" }, 401);
+app.post("/webhook/qris", async (c) => {
+  // 1. Verifikasi Secret Token
+  const secret = c.req.header("X-Webhook-Secret");
+  if (secret !== process.env.WEBHOOK_SECRET) {
+    return c.json({ error: "Unauthorized" }, 401);
   }
-  const event = await c.req.json();
-  // simpan event.event_id, abaikan jika sudah ada
-  console.log(event.payment.amount, event.payment.sender_name);
+
+  const payload = await c.req.json();
+
+  // 2. Abaikan jika tipe adalah tes koneksi
+  if (payload.type === "qris.webhook.test") {
+    return c.json({ status: "test_received" }, 200);
+  }
+
+  // 3. Idempotensi berdasarkan event_id
+  const isDuplicate = await checkDatabaseForEventId(payload.event_id);
+  if (isDuplicate) {
+    return c.json({ status: "already_processed" }, 200);
+  }
+
+  // 4. Proses nominal dan update status pesanan / saldo
+  const { amount, currency, sender_name } = payload.payment;
+  console.log(`[PEMBAYARAN DITERIMA] ${currency} ${amount} dari ${sender_name}`);
+
+  await markOrderAsPaid({
+    eventId: payload.event_id,
+    amount: amount,
+    rawText: payload.raw?.text,
+  });
+
   return c.json({ ok: true });
 });
 

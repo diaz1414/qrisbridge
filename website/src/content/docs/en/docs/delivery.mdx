@@ -1,36 +1,32 @@
 ---
-title: Delivery & retry
-description: Event statuses, delivery flow, and retry behavior.
+title: Delivery & Retry Mechanism
+description: Event lifecycle, delivery pipeline, and automated retry logic in DIAWW QRIS Bridge.
 ---
 
-Matching notifications are saved to the Room database first, then QRIS Hook immediately tries to deliver them from a background coroutine. `WebhookDeliveryWorker` is the retry/fallback path.
+Matching payment notifications are first saved persistently to the local Room database, after which the app immediately dispatches them via a background coroutine. `WebhookDeliveryWorker` acts as the reliable fallback and retry runner.
 
-## Flow
+## Delivery Pipeline
 
-1. `NotificationProcessor` reads the current settings.
-2. If `QRIS Hook Active` is off, the notification is ignored.
-3. If `Debug Mode` is on, raw payloads are saved and webhook delivery is skipped.
-4. In normal mode, the notification is matched against the selected merchant parsers.
-5. Every valid event is queued with status `Pending`.
-6. The event is marked `Sending` and sent as a JSON `POST`.
-7. A 2xx response → `Sent`. A failure → `Failed` and a retry worker is enqueued.
+1. `NotificationProcessor` intercepts the notification from Android and verifies system state.
+2. If `DIAWW QRIS Bridge Active` is turned off, the notification is discarded.
+3. Notification text is evaluated by the **Universal App Listener** or chosen merchant parser.
+4. Valid payments are stored into Room with status `Pending`.
+5. Status switches to `Sending` as the JSON payload is dispatched to the target endpoint.
+6. **2xx Response:** Marked as `Sent`.
+7. **Failure / Network Error:** Marked as `Failed` and an automated background retry is scheduled via WorkManager.
 
-## Statuses
+## Event Status Reference
 
-| Status | Meaning |
-| --- | --- |
-| `Pending` | Queued, waiting to enter delivery. |
-| `Sending` | Delivery is being attempted. |
-| `Sent` | The webhook returned 2xx. |
-| `Failed` | The last attempt failed; the event stays eligible for retry. |
+| Status | Description |
+| :--- | :--- |
+| `Pending` | Enqueued in local storage, awaiting delivery. |
+| `Sending` | Currently attempting HTTP POST dispatch. |
+| `Sent` | Successfully acknowledged by the remote server with HTTP `2xx`. |
+| `Failed` | Delivery failed (e.g. timeout, 5xx server error); queued for retry. |
 
-## Retry
+## Retry Policies
 
-- The worker processes non-`Sent` events oldest first, up to 10 per batch.
-- Non-2xx responses, network errors, invalid URLs, timeouts, and network security errors are recorded as failures (`lastError`, `lastResponseCode`, `attempts`, etc.).
-- WorkManager retries with exponential backoff starting at 30 seconds.
-- There is no maximum retry limit; failed events stay queued until sent or app data is cleared.
-
-:::note
-If a new event stays `Pending` for more than a moment, immediate delivery didn't start. Check that the merchant has a webhook (its own or a default one), then tap **Retry pending** in the app.
-:::
+- WorkManager processes non-`Sent` transactions in chronological order.
+- Applies an **Exponential Backoff** policy starting from 30 seconds.
+- Every retry attempt logs status codes, error details, and timestamps for seamless debugging.
+- A **Retry Pending** button is available on the main screen for manual trigger anytime.

@@ -1,24 +1,28 @@
 ---
-title: Install & setup
-description: Install the APK and connect it to your webhook.
+title: Installation & Setup
+description: Install DIAWW QRIS Bridge APK and connect it to your backend webhook.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Download the latest APK** from [GitHub Releases](https://github.com/suriyadi15/qrishook/releases/latest) and install it on your Android phone (allow installs from this source).
+1. **Download APK:** Get the latest release from [GitHub Releases](https://github.com/diaz1414/qrisbridge/releases/latest) and install it on your Android device (allow installs from this source).
 
-2. **Enable notification access.** Open Android settings → *Notification access* → enable **QRIS Hook**.
+2. **Enable Notification Access:** Go to Android Settings → *Notification Access* → toggle on **DIAWW QRIS Bridge**.
 
-3. **Add a webhook.** Tap **Add webhook**, enter a name and the URL and, if needed, a secret (sent as the `X-Webhook-Secret` header). Tap **Send test** to confirm your server answers with a 2xx.
+3. **Ignore Battery Optimization:** Tap the *Ignore Battery Optimization* shortcut in the app to prevent Android Doze mode from killing the background listener service.
 
-4. **Select merchants.** Tick the merchant apps you want to monitor (see [supported merchants](/en/docs/merchants/)). In the webhook editor you choose which merchants go to that webhook; merchants you don't assign use the **default** webhook.
+4. **Add Webhook:** Tap **Add Webhook**, enter an alias name, your backend URL, and an optional secret token (sent via `X-Webhook-Secret` header). Tap **Send Test** to verify your endpoint returns HTTP `2xx`.
 
-5. **Turn on `QRIS Hook Active`.** Without it, notifications aren't processed at all.
+5. **Choose Monitored Apps:**
+   - **Built-in Merchants:** Toggle pre-configured merchant apps (BRI Merchant, GoPay Merchant, DANA Bisnis, InterActive QRIS, etc.).
+   - **Universal App Listener:** Tap *Custom Apps Picker*, search for any banking, e-wallet, or POS app installed on your device, and select it to automatically parse payment notifications.
+
+6. **Turn on `DIAWW QRIS Bridge Active`:** Ensure the main switch at the top is turned **ON** so incoming notifications are actively processed.
 
 </Steps>
 
-:::tip
-Use an HTTPS URL in production. Debug builds allow cleartext HTTP for local testing; release builds don't.
+:::tip[Security Tip]
+Always use **HTTPS** endpoints in production. Debug builds allow local `http://192.168.x.x` addresses for testing purposes.
 :::

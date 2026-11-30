@@ -1,15 +1,15 @@
 ---
 title: Mode Active & Debug
-description: Perilaku saklar QRIS Hook Active dan Debug Mode.
+description: Perilaku saklar DIAWW QRIS Bridge Active dan Debug Mode.
 ---
 
-`QRIS Hook Active` adalah saklar utama. Saat mati, **tidak ada** notifikasi yang diproses, bahkan jika Debug Mode menyala. Pilihan merchant dan pengaturan debug tetap tersimpan.
+`DIAWW QRIS Bridge Active` adalah sakelar utama. Saat sakelar ini mati, **tidak ada** notifikasi yang diproses, bahkan jika Debug Mode menyala. Konfigurasi webhook, daftar merchant, dan aplikasi terpilih tetap tersimpan dengan aman.
 
-Saat `Debug Mode` menyala (dan Active menyala), penangkapan debug didahulukan: notifikasi dari paket yang dipilih disimpan sebagai payload mentah dan pengiriman webhook dilewati.
+Saat `Debug Mode` dinyalakan (bersamaan dengan sakelar utama Active), penangkapan log notifikasi mentah aktif: notifikasi dari aplikasi yang dipilih di menu Debug akan disimpan langsung ke database lokal Room HP Anda untuk diinspeksi.
 
-| QRIS Hook Active | Debug Mode | Perilaku |
-| --- | --- | --- |
-| Mati | Mati | Notifikasi diabaikan. |
-| Mati | Nyala | Tetap diabaikan; tidak ada log debug. |
-| Nyala | Mati | Notifikasi QRIS yang cocok di-parse dan masuk antrean webhook. |
-| Nyala | Nyala | Payload mentah dari paket debug yang dipilih disimpan; webhook dilewati. |
+| DIAWW QRIS Bridge Active | Debug Mode | Perilaku Sistem |
+| :--- | :--- | :--- |
+| **Mati** | **Mati** | Notifikasi diabaikan sepenuhnya oleh sistem. |
+| **Mati** | **Nyala** | Tetap diabaikan; tidak ada log debug yang dicatat. |
+| **Nyala** | **Mati** | *(Mode Normal)* Notifikasi pembayaran dari merchant & aplikasi terpilih diparsing dan dikirim real-time ke antrean webhook. |
+| **Nyala** | **Nyala** | *(Mode Diagnostik)* Payload mentah notifikasi disimpan ke log internal untuk memeriksa struktur teks tanpa mengirim webhook. |

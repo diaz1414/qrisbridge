@@ -42,15 +42,15 @@ function background(t) {
     <path fill="#fff" d="M14 14h14v14H14zm22 0h14v14H36zM14 36h14v14H14zm22 0h6v6h-6zm8 8h6v6h-6zm-8 0h6v6h-6zm8-8h6v6h-6z"/>
   </g>
   <g font-family="Inter" fill="#e7f1ee">
-    <text x="140" y="104" font-size="30" font-weight="700">QRIS Hook</text>
+    <text x="140" y="104" font-size="30" font-weight="700">DIAWW QRIS Bridge</text>
     <text x="72" y="268" font-size="60" font-weight="800" letter-spacing="-1.5">${esc(t.h1a)}</text>
-    <text x="72" y="342" font-size="60" font-weight="800" letter-spacing="-1.5" fill="#19b894">${esc(t.h1b)}</text>
+    <text x="72" y="342" font-size="60" font-weight="800" letter-spacing="-1.5" fill="#818cf8">${esc(t.h1b)}</text>
     <text x="72" y="410" font-size="25" font-weight="400" fill="#93a8a2">${esc(t.sub[0])}</text>
     <text x="72" y="444" font-size="25" font-weight="400" fill="#93a8a2">${esc(t.sub[1])}</text>
     <rect x="72" y="510" width="346" height="48" rx="24" fill="#0d1a17" stroke="#1c2e2a" stroke-width="2"/>
-    <circle cx="100" cy="534" r="6" fill="#19b894"/>
+    <circle cx="100" cy="534" r="6" fill="#6366f1"/>
     <text x="118" y="542" font-size="21" font-weight="600" fill="#e7f1ee">Open source · MIT · Android</text>
-    <text x="446" y="542" font-size="21" font-weight="500" fill="#93a8a2">qrishook.pages.dev</text>
+    <text x="446" y="542" font-size="21" font-weight="500" fill="#93a8a2">qrisbridge.diaww.my.id</text>
   </g>
 </svg>`;
 }

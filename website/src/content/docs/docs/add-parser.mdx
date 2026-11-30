@@ -1,24 +1,32 @@
 ---
-title: Menambah parser
-description: Membuat dan mendaftarkan parser merchant baru.
+title: Menambah Parser Kustom
+description: Membuat dan mendaftarkan parser merchant baru di DIAWW QRIS Bridge.
 ---
 
-Buat kelas yang meng-extend `MerchantParser`, lalu daftarkan di `MerchantRegistry.builtInParsers`.
+Jika Anda ingin menambahkan parser khusus dengan ekstraksi data spesifik (misal nama pengirim atau ID invoice) di luar Universal Parser, Anda dapat mengimplementasikan kelas `MerchantParser` dan mendaftarkannya di `MerchantRegistry`.
 
 ```kotlin title="ExampleMerchantParser.kt"
-object ExampleMerchantParser : MerchantParser() {
-    override val merchantId = "merchant_id"
-    override val displayName = "Merchant Name"
-    override val merchantPackages = listOf("package.name.merchant")
+package id.my.diaww.qrisbridge.merchant
 
-    private val successKeywords = listOf("qris", "success", "paid")
-    private val ignoreKeywords = listOf("failed", "refund", "promo")
+import id.my.diaww.qrisbridge.data.ObservedNotification
+import id.my.diaww.qrisbridge.data.QrisPaymentEvent
+
+object ExampleMerchantParser : MerchantParser() {
+    override val merchantId = "custom_merchant"
+    override val displayName = "Custom Merchant Name"
+    override val merchantPackages = listOf("com.example.merchant")
 
     override fun parse(notification: ObservedNotification): QrisPaymentEvent? {
-        // Implementasi parsing khusus merchant di sini.
+        // Logika ekstraksi regex nominal dan validasi transaksi
         return null
     }
 }
 ```
 
-Lokasi kode: `app/src/main/java/io/github/suriyadi15/qrishook/merchant/`. Lihat parser yang ada (mis. `GoPayMerchantParser.kt`) dan tesnya di `app/src/test/.../merchant/` sebagai contoh. Jalankan `./gradlew testDebugUnitTest` sebelum membuat pull request.
+Lokasi file sumber:
+`app/src/main/java/id/my/diaww/qrisbridge/merchant/`
+
+Jalankan pengujian unit test sebelum mengirim pull request:
+```bash
+./gradlew testDebugUnitTest
+```

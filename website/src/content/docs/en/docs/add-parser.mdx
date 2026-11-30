@@ -1,24 +1,32 @@
 ---
-title: Adding a parser
-description: Create and register a new merchant parser.
+title: Adding a Custom Parser
+description: Creating and registering dedicated merchant parsers in DIAWW QRIS Bridge.
 ---
 
-Add a class that extends `MerchantParser`, then register it in `MerchantRegistry.builtInParsers`.
+If you wish to create a custom dedicated parser with specialized fields (such as invoice ID or sender name extraction) beyond the Universal Parser, implement the `MerchantParser` class and register it in `MerchantRegistry`.
 
 ```kotlin title="ExampleMerchantParser.kt"
-object ExampleMerchantParser : MerchantParser() {
-    override val merchantId = "merchant_id"
-    override val displayName = "Merchant Name"
-    override val merchantPackages = listOf("package.name.merchant")
+package id.my.diaww.qrisbridge.merchant
 
-    private val successKeywords = listOf("qris", "success", "paid")
-    private val ignoreKeywords = listOf("failed", "refund", "promo")
+import id.my.diaww.qrisbridge.data.ObservedNotification
+import id.my.diaww.qrisbridge.data.QrisPaymentEvent
+
+object ExampleMerchantParser : MerchantParser() {
+    override val merchantId = "custom_merchant"
+    override val displayName = "Custom Merchant Name"
+    override val merchantPackages = listOf("com.example.merchant")
 
     override fun parse(notification: ObservedNotification): QrisPaymentEvent? {
-        // Implement merchant-specific parsing here.
+        // Custom parsing regex and validation logic
         return null
     }
 }
 ```
 
-Code lives in `app/src/main/java/io/github/suriyadi15/qrishook/merchant/`. Use an existing parser (e.g. `GoPayMerchantParser.kt`) and its tests under `app/src/test/.../merchant/` as a reference. Run `./gradlew testDebugUnitTest` before opening a pull request.
+Source code location:
+`app/src/main/java/id/my/diaww/qrisbridge/merchant/`
+
+Run unit tests before submitting your pull request:
+```bash
+./gradlew testDebugUnitTest
+```

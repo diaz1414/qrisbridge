@@ -1,21 +1,28 @@
 ---
-title: Ajukan dukungan merchant
-description: Cara menangkap payload debug agar merchant baru didukung.
+title: Menggunakan Universal App Listener
+description: Cara memantau aplikasi perbankan atau e-wallet baru tanpa perlu coding.
 ---
 
-Format notifikasi berbeda antar aplikasi dan versi. Untuk meminta dukungan merchant baru:
+Pada versi sebelumnya, setiap aplikasi perbankan atau kasir baru membutuhkan pembuatan regex khusus secara manual oleh pengembang.
 
-1. Aktifkan akses notifikasi untuk QRIS Hook.
-2. Buka QRIS Hook dan nyalakan `Debug Mode`.
-3. Pilih aplikasi merchant yang ingin ditangkap.
-4. Picu notifikasi QRIS asli atau uji dari aplikasi tersebut.
-5. Buka `Debug Logs`, pilih log yang tertangkap, lalu tekan `Request support`.
-6. Isi detail pembayaran yang diharapkan dan kontak (keduanya opsional).
-7. Periksa field `Debug payload`. Angka panjang dan email sudah disamarkan otomatis. Ganti nama pelanggan dengan `[NAME]`.
-8. Centang konfirmasi, lalu tekan `Send`.
+Kini di **DIAWW QRIS Bridge**, Anda memiliki fitur **Universal App Listener** sehingga Anda dapat langsung menghubungkan aplikasi perbankan apa pun di HP Anda tanpa harus mengajukan request atau menunggu update versi!
 
-Request dikirim langsung dari aplikasi bersama nama aplikasi, package name, payload debug yang sudah disunting, versi QRIS Hook, dan versi Android. **Tidak perlu akun GitHub.** Setelah terkirim, Anda akan melihat nomor request.
+## Cara Menggunakan
 
-:::caution
-Penyamaran otomatis tidak bisa mengenali nama pelanggan. Periksa payload sebelum mengirim, dan gunakan notifikasi uji bila memungkinkan. Request hanya dapat dilihat oleh maintainer dan diproses sesuai [Kebijakan privasi](/docs/privacy/).
+1. Buka aplikasi **DIAWW QRIS Bridge**.
+2. Pastikan izin akses notifikasi sudah aktif.
+3. Di bagian **Pilih Aplikasi Terinstal (Universal Listener)**, ketuk untuk membuka daftar aplikasi.
+4. Gunakan kolom pencarian untuk menemukan aplikasi bank, e-wallet, atau kasir POS Anda (misal: BCA, Mandiri Livin, BNI, OVO, ShopeePay, Kasir Pintar, dll.).
+5. Centang aplikasi tersebut dan simpan.
+6. Lakukan transaksi uji coba. Universal parser akan otomatis mengekstrak nominal rupiah dari teks notifikasi dan mengirimkannya ke webhook Anda!
+
+## Memeriksa Notifikasi via Debug Mode
+
+Jika Anda ingin melihat rincian teks mentah notifikasi yang tertangkap:
+1. Nyalakan **Debug Mode** di menu Pengaturan.
+2. Centang aplikasi yang ingin diperiksa di menu Debug.
+3. Saat ada notifikasi masuk, buka tab **Debug Logs** di aplikasi untuk melihat judul, teks pesan, dan struktur data yang tertangkap langsung di layar HP Anda.
+
+:::tip[Keamanan & Privasi Data]
+Seluruh data notifikasi diproses 100% secara lokal di perangkat Anda. Tidak ada data transaksi yang dikirimkan ke server eksternal pengembang.
 :::

@@ -1,15 +1,15 @@
 ---
-title: Active & Debug mode
-description: How the QRIS Hook Active and Debug Mode switches behave.
+title: Active & Debug Modes
+description: How the DIAWW QRIS Bridge Active and Debug Mode switches behave.
 ---
 
-`QRIS Hook Active` is the master switch. When it's off, **no** notification is processed, even if Debug Mode is on. Merchant selections and debug settings stay saved.
+`DIAWW QRIS Bridge Active` is the primary master toggle. When this switch is off, **no** notification is processed by the app, even if Debug Mode is enabled. Webhook configurations and app selections remain safely preserved.
 
-When `Debug Mode` is on (and Active is on), debug capture takes priority: notifications from the selected packages are stored as raw payloads and webhook delivery is skipped.
+When `Debug Mode` is turned on (and the master switch is active), raw notification capture takes priority: notifications from apps selected under Debug settings are recorded locally to SQLite (Room) for troubleshooting.
 
-| QRIS Hook Active | Debug Mode | Behavior |
-| --- | --- | --- |
-| Off | Off | Incoming notifications are ignored. |
-| Off | On | Still ignored; no debug logs are captured. |
-| On | Off | Matching QRIS notifications are parsed and queued for webhook delivery. |
-| On | On | Raw notifications from selected debug packages are saved; webhook delivery is skipped. |
+| DIAWW QRIS Bridge Active | Debug Mode | System Behavior |
+| :--- | :--- | :--- |
+| **Off** | **Off** | Incoming notifications are ignored completely. |
+| **Off** | **On** | Still ignored; no debug logs recorded. |
+| **On** | **Off** | *(Standard Mode)* Matching payment notifications are parsed and enqueued for immediate webhook delivery. |
+| **On** | **On** | *(Diagnostic Mode)* Raw notification payload is saved to local debug logs for inspection without triggering webhooks. |

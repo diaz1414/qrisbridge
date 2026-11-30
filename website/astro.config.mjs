@@ -44,10 +44,11 @@ export default defineConfig({
           ],
         },
         {
-          label: "Merchant",
+          label: "Aplikasi",
+          translations: { en: "Applications" },
           items: [
             { slug: "docs/merchants", label: "Merchant didukung", translations: { en: "Supported merchants" } },
-            { slug: "docs/request-parser", label: "Ajukan dukungan merchant", translations: { en: "Request merchant support" } },
+            { slug: "docs/request-parser", label: "Universal App Listener", translations: { en: "Universal App Listener" } },
           ],
         },
         {

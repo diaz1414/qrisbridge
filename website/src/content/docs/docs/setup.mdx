@@ -1,24 +1,28 @@
 ---
-title: Instalasi & setup
-description: Pasang APK dan hubungkan ke webhook Anda.
+title: Instalasi & Setup
+description: Pasang APK DIAWW QRIS Bridge dan hubungkan ke webhook backend Anda.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Download APK** terbaru dari [GitHub Releases](https://github.com/suriyadi15/qrishook/releases/latest) lalu pasang di ponsel Android (izinkan instalasi dari sumber ini).
+1. **Download APK:** Unduh APK rilis terbaru dari [GitHub Releases](https://github.com/diaz1414/qrisbridge/releases/latest) lalu pasang di ponsel Android Anda (izinkan instalasi dari sumber tidak dikenal jika diminta).
 
-2. **Aktifkan akses notifikasi.** Buka pengaturan Android → *Notification access* → aktifkan **QRIS Hook**.
+2. **Aktifkan Akses Notifikasi:** Buka pengaturan Android → *Akses Notifikasi* (*Notification Access*) → aktifkan **DIAWW QRIS Bridge**.
 
-3. **Tambah webhook.** Ketuk **Tambah webhook**, isi nama, URL, dan bila perlu secret (dikirim sebagai header `X-Webhook-Secret`). Ketuk **Kirim tes** untuk memastikan server Anda membalas 2xx.
+3. **Bebaskan dari Optimasi Baterai:** Ketuk tombol pintasan *Ignore Battery Optimization* di aplikasi agar sistem Android tidak mematikan service notifikasi di latar belakang.
 
-4. **Pilih merchant.** Centang aplikasi merchant yang ingin dipantau (lihat [merchant didukung](/docs/merchants/)). Di editor webhook Anda memilih merchant mana yang dikirim ke webhook tersebut; merchant yang tidak dipilih memakai webhook **default**.
+4. **Konfigurasi Webhook:** Ketuk **Tambah Webhook**, masukkan nama, URL server backend Anda, dan secret key opsional (akan dikirimkan pada header `X-Webhook-Secret`). Gunakan tombol **Kirim Tes** untuk memverifikasi server membalas status HTTP `2xx`.
 
-5. **Nyalakan `QRIS Hook Active`.** Tanpa ini, notifikasi tidak diproses sama sekali.
+5. **Pilih Aplikasi yang Dipantau:**
+   - **Merchant Bawaan:** Centang merchant yang tersedia (BRI Merchant, GoPay Merchant, DANA Bisnis, InterActive QRIS, dll.).
+   - **Universal App Listener:** Buka menu *Pilih Aplikasi Terinstal*, cari aplikasi perbankan atau e-wallet apa saja di HP Anda, lalu centang untuk memantau transaksi secara otomatis.
+
+6. **Nyalakan `DIAWW QRIS Bridge Active`:** Sakelar utama di bagian atas harus dalam keadaan **Aktif** agar sistem pemrosesan notifikasi bekerja.
 
 </Steps>
 
-:::tip
-Gunakan URL HTTPS untuk produksi. Build debug mengizinkan HTTP untuk pengujian lokal; build rilis tidak.
+:::tip[Tips Keamanan]
+Gunakan URL **HTTPS** untuk server produksi Anda. Build debug mengizinkan HTTP lokal (misal `http://192.168.1.x:8080`) untuk keperluan pengujian lokal.
 :::

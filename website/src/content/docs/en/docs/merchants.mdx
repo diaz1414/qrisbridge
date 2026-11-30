@@ -1,15 +1,31 @@
 ---
-title: Supported merchants
-description: Merchant apps with built-in parsers.
+title: Supported Apps & Merchants
+description: List of dedicated parsers and the Universal App Listener.
 ---
 
-| Merchant | Package name |
-| --- | --- |
-| BRI Merchant | `id.co.bri.merchant` |
-| GoPay Merchant | `com.gojek.gopaymerchant` |
-| DANA Bisnis | `id.dana` |
-| InterActive QRIS | `com.interactive.qrisid` |
+DIAWW QRIS Bridge supports payment monitoring via two powerful approaches:
 
-If several selected parsers can handle the same notification, every valid event is added to the webhook queue.
+## 1. Universal App Listener (Any Installed App)
 
-Don't see your app? See [Request merchant support](/en/docs/request-parser/).
+With the **Universal App Listener**, you are never restricted to hardcoded apps. You can select **any banking, e-wallet, or POS app** installed on your Android device (e.g. BCA Mobile, Mandiri Livin, BNI, OVO, ShopeePay, GrabMerchant, Pawoon, etc.).
+
+The Universal Parser will:
+- Validate if the notification represents an authentic inbound payment.
+- Filter out promo, cashback, voucher, discount, and failed notification alerts.
+- Accurately parse Rupiah amounts using multi-format regex.
+- Forward clean structured events containing the package name and app label to your webhook.
+
+## 2. Dedicated Merchant Parsers
+
+The following merchants also include fine-tuned field extraction:
+
+| Merchant / Application | Package Name | Details |
+| :--- | :--- | :--- |
+| **BRI Merchant** | `id.co.bri.merchant` | Extracts Transaction ID & Customer Name |
+| **GoPay Merchant** | `com.gojek.gopaymerchant` | Extracts QRIS & GoPay Settlement Amounts |
+| **DANA Bisnis** | `id.dana` | Extracts DANA Merchant Inbound Transfers |
+| **InterActive QRIS** | `com.interactive.qrisid` | Extracts Voice and Text settlement alerts |
+
+:::tip[Universal Compatibility]
+If your local bank, regional co-op app, or custom POS app is not listed above, simply select it from the **Universal App Listener** screen in the app. No custom coding or waiting for releases required!
+:::

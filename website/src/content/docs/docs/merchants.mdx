@@ -1,15 +1,31 @@
 ---
-title: Merchant didukung
-description: Daftar aplikasi merchant dengan parser bawaan.
+title: Aplikasi & Merchant Didukung
+description: Daftar aplikasi merchant bawaan dan Universal App Listener.
 ---
 
-| Merchant | Package name |
-| --- | --- |
-| BRI Merchant | `id.co.bri.merchant` |
-| GoPay Merchant | `com.gojek.gopaymerchant` |
-| DANA Bisnis | `id.dana` |
-| InterActive QRIS | `com.interactive.qrisid` |
+DIAWW QRIS Bridge mendukung pemantauan transaksi melalui dua metode fleksibel:
 
-Jika beberapa parser terpilih bisa menangani notifikasi yang sama, setiap event valid dimasukkan ke antrean webhook.
+## 1. Universal App Listener (Aplikasi Apa Saja)
 
-Aplikasi Anda belum ada? Lihat [Ajukan dukungan merchant](/docs/request-parser/).
+Dengan **Universal App Listener**, Anda tidak lagi terbatas pada merchant yang terdaftar secara hardcode. Anda dapat memilih **aplikasi apa pun** yang terpasang di HP Anda (misal: BCA Mobile, Mandiri Livin, BNI Mobile, OVO, ShopeePay, Grab Merchant, Kasir Pintar, dsb.).
+
+Universal parser akan:
+- Memeriksa apakah notifikasi adalah transaksi pembayaran masuk asli.
+- Mengabaikan pesan promosi, kupon diskon, cashback, atau notifikasi transaksi gagal.
+- Mengekstrak nominal rupiah secara presisi menggunakan regex multibahasa.
+- Mengirim event standar dengan nama paket dan nama aplikasi ke webhook Anda.
+
+## 2. Merchant Bawaan (Dedicated Parsers)
+
+Selain Universal Listener, tersedia juga parser khusus dengan ekstraksi data spesifik:
+
+| Merchant / Aplikasi | Package Name | Catatan |
+| :--- | :--- | :--- |
+| **BRI Merchant** | `id.co.bri.merchant` | Ekstraksi ID Transaksi & Nama Pembeli |
+| **GoPay Merchant** | `com.gojek.gopaymerchant` | Ekstraksi Nominal QRIS & Gopay |
+| **DANA Bisnis** | `id.dana` | Ekstraksi Nominal Penerimaan Dana Bisnis |
+| **InterActive QRIS** | `com.interactive.qrisid` | Ekstraksi Notifikasi Suara & Teks QRIS |
+
+:::tip[Fleksibilitas Penuh]
+Jika Anda memakai bank daerah, aplikasi kasir (POS), atau e-wallet lain yang belum terdaftar di atas, cukup gunakan fitur **Universal App Listener** di aplikasi untuk langsung memantaunya tanpa perlu menunggu update kode!
+:::
