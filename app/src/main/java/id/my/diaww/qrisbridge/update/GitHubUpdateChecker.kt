@@ -1,4 +1,4 @@
-﻿package id.my.diaww.qrisbridge.update
+package id.my.diaww.qrisbridge.update
 
 import okhttp3.OkHttpClient
 import okhttp3.Request
