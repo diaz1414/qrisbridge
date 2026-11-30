@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- QR top-left finder -->
+  <rect x="12" y="12" width="16" height="16" rx="3" fill="#ffffff"/>
+  <rect x="15" y="15" width="10" height="10" rx="1.5" fill="#4F46E5"/>
+  <rect x="17" y="17" width="6" height="6" rx="1" fill="#38BDF8"/>
+  <!-- QR top-right finder -->
+  <rect x="36" y="12" width="16" height="16" rx="3" fill="#ffffff"/>
+  <rect x="39" y="15" width="10" height="10" rx="1.5" fill="#4F46E5"/>
+  <rect x="41" y="17" width="6" height="6" rx="1" fill="#38BDF8"/>
+  <!-- QR bottom-left finder -->
+  <rect x="12" y="36" width="16" height="16" rx="3" fill="#ffffff"/>
+  <rect x="15" y="39" width="10" height="10" rx="1.5" fill="#4F46E5"/>
+  <rect x="17" y="41" width="6" height="6" rx="1" fill="#38BDF8"/>
+  <!-- Data nodes / bridge connection -->
+  <rect x="36" y="36" width="6" height="6" rx="1.5" fill="#ffffff"/>
+  <rect x="46" y="36" width="6" height="6" rx="1.5" fill="#34D399"/>
+  <rect x="36" y="46" width="6" height="6" rx="1.5" fill="#FBBF24"/>
+  <rect x="44" y="44" width="8" height="8" rx="2" fill="#38BDF8"/>
+</svg>

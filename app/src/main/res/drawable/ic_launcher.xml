@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background Squircle with Gradient -->
+    <path android:pathData="M18,12 C14.69,12 12,14.69 12,18 L12,90 C12,93.31 14.69,96 18,96 L90,96 C93.31,96 96,93.31 96,90 L96,18 C96,14.69 93.31,12 90,12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="135"
+                android:endColor="#0284C7"
+                android:startColor="#4F46E5"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle inner glass glow overlay -->
+    <path
+        android:fillColor="#15FFFFFF"
+        android:pathData="M18,12 L90,12 C93.31,12 96,14.69 96,18 L96,48 L12,72 L12,18 C12,14.69 14.69,12 18,12 Z" />
+
+    <!-- Top-Left QR Finder Pattern -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,24 L46,24 C48.21,24 50,25.79 50,28 L50,50 C50,52.21 48.21,54 46,54 L24,54 C21.79,54 20,52.21 20,50 L20,28 C20,25.79 21.79,24 24,24 Z M26,30 L26,48 L44,48 L44,30 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M31,35 L39,35 C40.1,35 41,35.9 41,37 L41,43 C41,44.1 40.1,45 39,45 L31,45 C29.9,45 29,44.1 29,43 L29,37 C29,35.9 29.9,35.9 31,35 Z" />
+
+    <!-- Top-Right QR Finder Pattern -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,24 L84,24 C86.21,24 88,25.79 88,28 L88,50 C88,52.21 86.21,54 84,54 L62,54 C59.79,54 58,52.21 58,50 L58,28 C58,25.79 59.79,24 62,24 Z M64,30 L64,48 L82,48 L82,30 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M69,35 L77,35 C78.1,35 79,35.9 79,37 L79,43 C79,44.1 78.1,45 77,45 L69,45 C67.9,45 67,44.1 67,43 L67,37 C67,35.9 67.9,35.9 69,35 Z" />
+
+    <!-- Bottom-Left QR Finder Pattern -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,62 L46,62 C48.21,62 50,63.79 50,66 L50,84 C50,86.21 48.21,88 46,88 L24,88 C21.79,88 20,86.21 20,84 L20,66 C20,63.79 21.79,62 24,62 Z M26,68 L26,82 L44,82 L44,68 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M31,71 L39,71 C40.1,71 41,71.9 41,73 L41,77 C41,78.1 40.1,79 39,79 L31,79 C29.9,79 29,78.1 29,77 L29,73 C29,71.9 29.9,71.9 31,71 Z" />
+
+    <!-- Connecting "Bridge" & Data Nodes -->
+    <!-- Center data node -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,62 L66,62 C67.1,62 68,62.9 68,64 L68,70 C68,71.1 67.1,72 66,72 L58,72 C56.9,72 56,71.1 56,70 L56,64 C56,62.9 56.9,62 58,62 Z" />
+
+    <!-- Dynamic Bridge Wave / Hook Arrow in Bottom-Right -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M76,62 L84,62 C85.1,62 86,62.9 86,64 L86,72 C86,73.1 85.1,74 84,74 L76,74 C74.9,74 74,73.1 74,72 L74,64 C74,62.9 74.9,62 76,62 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,78 L64,78 C65.1,78 66,78.9 66,80 L66,86 C66,87.1 65.1,88 64,88 L58,88 C56.9,88 56,87.1 56,86 L56,80 C56,78.9 56.9,78 58,78 Z" />
+
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M72,80 L86,80 C87.1,80 88,80.9 88,82 L88,86 C88,87.1 87.1,88 86,88 L72,88 C70.9,88 70,87.1 70,86 L70,82 C70,80.9 70.9,80 72,80 Z" />
+</vector>
