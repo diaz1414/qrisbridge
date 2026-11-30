@@ -87,9 +87,9 @@ import java.text.DateFormat
 import java.util.Date
 
 private const val PRIVACY_POLICY_URL = "https://diaww.my.id"
-private const val BAGIBAGI_URL = "https://bagibagi.co.id/diaww"
-private const val SAWERIA_URL = "https://saweria.co/diaww"
-private const val KOFI_URL = "https://ko-fi.com/diaww"
+private const val BAGIBAGI_URL = "https://bagibagi.co/Diaww"
+private const val SAWERIA_URL = "https://saweria.co/diaw14"
+private const val KOFI_URL = "https://ko-fi.com/diaww14"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

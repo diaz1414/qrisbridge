@@ -141,9 +141,9 @@ File APK akan berada di:
 
 Aplikasi **DIAWW QRIS Bridge** ini 100% gratis dan open source. Jika aplikasi ini membantu operasional bisnis atau proyek Anda, Anda bisa memberikan donasi apresiasi untuk pengembang melalui:
 
-- 🇮🇩 **BagiBagi**: [https://bagibagi.co.id/diaww](https://bagibagi.co.id/diaww)
-- 🇮🇩 **Saweria**: [https://saweria.co/diaww](https://saweria.co/diaww)
-- 🌍 **Ko-fi**: [https://ko-fi.com/diaww](https://ko-fi.com/diaww)
+- 🇮🇩 **BagiBagi**: [https://bagibagi.co/Diaww](https://bagibagi.co/Diaww)
+- 🇮🇩 **Saweria**: [https://saweria.co/diaw14](https://saweria.co/diaw14)
+- 🌍 **Ko-fi**: [https://ko-fi.com/diaww14](https://ko-fi.com/diaww14)
 
 ---
 
